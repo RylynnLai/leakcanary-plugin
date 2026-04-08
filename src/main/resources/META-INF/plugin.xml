@@ -1,0 +1,32 @@
+<idea-plugin>
+  <id>io.github.imtlll.leakcanary.assistant</id>
+  <name>LeakCanary Assistant</name>
+  <vendor email="noreply@example.com">imtlll</vendor>
+
+  <description><![CDATA[
+    Pulls LeakCanary findings from connected Android devices into Android Studio.
+  ]]></description>
+
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.java</depends>
+  <depends>org.jetbrains.android</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <toolWindow
+        id="LeakCanary"
+        anchor="bottom"
+        secondary="true"
+        factoryClass="io.github.imtlll.leakcanary.ui.LeakToolWindowFactory"/>
+    <projectService serviceImplementation="io.github.imtlll.leakcanary.service.LeakReportService"/>
+    <postStartupActivity implementation="io.github.imtlll.leakcanary.startup.LeakCanaryStartupActivity"/>
+    <notificationGroup id="LeakCanary Plugin" displayType="BALLOON" isLogByDefault="true"/>
+  </extensions>
+
+  <actions>
+    <action
+        id="LeakCanary.RefreshReports"
+        class="io.github.imtlll.leakcanary.action.RefreshLeakReportsAction"
+        text="Refresh Leak Reports"
+        description="Pull LeakCanary results from connected devices"/>
+  </actions>
+</idea-plugin>
